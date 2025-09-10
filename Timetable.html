@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <link rel="stylesheet" href="styles/style.css"/>
+  <title>timetable</title>
+  <style>
+  body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f0f0;
+  margin: 0;
+  padding: 0;
+}
+
+#h1 {
+  text-align: center;
+  color: #333;
+  margin-top: 50px;
+  font-size: 36px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.h1 {
+  font-weight: bold;
+}
+
+#p1 {
+  text-align: center;
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.p1 {
+  font-style: italic;
+}
+
+.input {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.txt, .pwd {
+  width: 300px;
+  height: 40px;
+  margin: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.txt:focus, .pwd:focus {
+  outline: none;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.view {
+  width: 150px;
+  height: 40px;
+  background-color: #4CAF50;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.view:hover {
+  background-color: #3e8e41;
+}
+.destiny{
+   display: none;
+}
+#destiny {
+  width: 80%;
+  margin: 40px auto;
+  text-align: center;
+}
+
+#destiny table {
+  border-collapse: collapse;
+  width: 100%;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+#destiny th, #destiny td {
+  border: 1px solid #ddd;
+  padding: 15px;
+}
+
+#destiny th {
+  background-color: #4CAF50;
+  color: #fff;
+}
+
+#destiny td {
+  background-color: #f9f9f9;
+}
+
+#destiny tr:nth-child(even) td {
+  background-color: #f2f2f2;
+}
+
+#destiny tr:hover td {
+  background-color: #ddd;
+}
+
+#destiny th:first-child {
+  background-color: #333;
+  color: #fff;
+  padding: 20px;
+  font-size: 24px;
+}
+.chinedu{
+   display: none;
+}
+#chinedu{
+  width: 80%;
+  margin: 40px auto;
+  text-align: center;
+}
+
+#chinedu table {
+  border-collapse: collapse;
+  width: 100%;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+#chinedu th, #destiny td {
+  border: 1px solid #ddd;
+  padding: 15px;
+}
+
+#chinedu th {
+  background-color: #4CAF50;
+  color: #fff;
+}
+
+#chinedu td {
+  background-color: #f9f9f9;
+}
+
+#chinedu tr:nth-child(even) td {
+  background-color: #f2f2f2;
+}
+
+#chinedu tr:hover td {
+  background-color: #ddd;
+}
+
+#chinedu th:first-child {
+  background-color: #333;
+  color: #fff;
+  padding: 20px;
+  font-size: 24px;
+}
+
+
+
+
+  
+  </style>  
+  
+
+</head>
+<body>
+  <h1 id="h1" class="h1">
+    HTML AND CSS TIMETABLE
+  </h1>
+    <div id="destiny" class="destiny">
+      <table border="1">
+        <tr>
+          <th>WELCOME DESTINY</th>
+        </tr>
+  <tr>
+    <th>DAYS</th>
+    <th>COURSE</th>
+  </tr>
+  <tr>
+    <td>TUESDAY</td>
+    <td>HTML</td>
+  </tr>
+  <tr>
+    <td>THURSDAY</td>
+    <td>CSS</td>
+  </tr>
+  <tr>
+    <td>FRIDAY</td>
+    <td>HTML
+    </td>
+  </tr>
+  <tr>
+    <td>SATURDAY</td>
+    <td>CSS</td>
+  </tr>
+</table>
+    </div>
+  
+     <div id="chinedu" class="chinedu">
+      <table border="1">
+        <tr>
+          <th>WELCOME CHINEDU</th>
+        </tr>
+  <tr>
+    <th>DAYS</th>
+    <th>COURSE</th>
+  </tr>
+  <tr>
+    <td>TUESDAY</td>
+    <td>css</td>
+  </tr>
+  <tr>
+    <td>THURSDAY</td>
+    <td>html</td>
+  </tr>
+  <tr>
+    <td>FRIDAY</td>
+    <td>css
+    </td>
+  </tr>
+  <tr>
+    <td>SATURDAY</td>
+    <td>html</td>
+  </tr>
+</table>
+
+    </div>
+    
+      
+  
+   <div id="tb">
+  <p id="p1" class="p1">please enter your name and password
+    to view your timetable</p>
+
+    
+    <div class="input">
+      <input id="txt" class="txt" placeholder="username"
+        type="text">
+      <input id="pwd" class="pwd"
+      placeholder="********" type="password">
+      <p id="results"></p>
+      <button id="view" class="view">VIEW</button>
+      
+    </div>
+  </div>
+  
+  <script>
+  
+const txt = document.getElementById("txt");
+const pwd = document.getElementById("pwd");
+const view = document.getElementById("view");
+const destiny = document.getElementById("destiny");
+const chinedu = document.getElementById("chinedu");
+const results = document.getElementById("results");
+const tb = document.getElementById("tb");
+
+destiny.style.display = "none";
+chinedu.style.display = "none";
+
+view.addEventListener("click", function() {
+  let vtxt = txt.value;
+  let vpwd = pwd.value;
+
+  if (vtxt === "destiny" && vpwd === "destiny@01") {
+    destiny.style.display = "block";
+    chinedu.style.display = "none";
+    tb.style.display = "none";
+  } else if (vtxt === "chinedu" && vpwd === "chinedu@01") {
+    chinedu.style.display = "block";
+    destiny.style.display = "none";
+    tb.style.display = "none";
+  } else {
+    results.textContent = `Please enter valid credentials`;
+    results.style.color = `red`;
+  }
+});  
+  
+  </script>
+  
+  
+  
+  
+</body>
+</html>
